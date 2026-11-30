@@ -32,3 +32,23 @@
     a.href = "download.html#" + os[1];
   });
 })();
+
+/* Show the newest finished release wherever the page has data-version.
+   The number in the HTML is the fallback if GitHub cannot be reached. */
+(function () {
+  var spots = document.querySelectorAll("[data-version]");
+  if (!spots.length || !window.fetch) return;
+  fetch("https://api.github.com/repos/onemnemo/mnemo/releases/latest", {
+    headers: { Accept: "application/vnd.github+json" }
+  })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (rel) {
+      if (!rel || !rel.tag_name) return;
+      var v = rel.tag_name.replace(/^v/, "");
+      spots.forEach(function (el) { el.textContent = v; });
+      if (rel.html_url) {
+        document.querySelectorAll("[data-release-notes]").forEach(function (a) { a.href = rel.html_url; });
+      }
+    })
+    .catch(function () {});
+})();
