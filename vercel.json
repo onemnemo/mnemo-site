@@ -1,8 +1,15 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": null,
-  "installCommand": "",
-  "buildCommand": "",
-  "outputDirectory": ".",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/index", "destination": "/", "permanent": true },
+    { "source": "/docs/users/getting-started", "destination": "/docs", "permanent": true },
+    { "source": "/docs/users/importing", "destination": "/docs", "permanent": true },
+    { "source": "/docs/developers/:path*", "destination": "https://github.com/onemnemo/mnemo", "permanent": false },
+    { "source": "/docs/:path+", "destination": "/docs", "permanent": true }
+  ],
+  "headers": [
+    { "source": "/fonts/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
+    { "source": "/MnemoSans-(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
+  ]
 }

@@ -1,0 +1,6 @@
+[
+  { "path": "spaced-repetition", "title": "The science behind spaced repetition", "short": "Spaced repetition", "dek": "Why reviewing just before you forget works" },
+  { "path": "active-recall", "title": "Active recall", "short": "Active recall", "dek": "Testing yourself on purpose" },
+  { "path": "interleaving", "title": "Interleaving", "short": "Interleaving", "dek": "Why mixing topics helps" },
+  { "path": "mindmaps", "title": "Mindmaps", "short": "Mindmaps", "dek": "Seeing the whole subject at once" }
+]

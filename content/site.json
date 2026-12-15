@@ -1,0 +1,8 @@
+{
+  "version": "0.9.6",
+  "edit": "https://github.com/onemnemo/mnemo-site/edit/main/content/",
+  "features": {
+    "guides": false,
+    "privacy": false
+  }
+}

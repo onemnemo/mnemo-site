@@ -1,0 +1,20 @@
+[
+  {
+    "section": "Getting started",
+    "pages": [
+      {
+        "path": "getting-started/install",
+        "title": "Install Mnemo"
+      }
+    ]
+  },
+  {
+    "section": "Sync",
+    "pages": [
+      {
+        "path": "sync/set-up-sync",
+        "title": "Sync"
+      }
+    ]
+  }
+]
