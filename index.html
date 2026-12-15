@@ -1502,18 +1502,5 @@ const map = (g, style) => {
 fetch('content/site.json').then(r => r.json()).then(c => Object.entries(c.features || {}).forEach(([k, on]) => on && document.documentElement.classList.add('f-' + k))).catch(() => {});
 </script>
 <script src="overscroll.js" defer></script>
-<script>
-(() => {
-  // On a computer, the big Download buttons start the right installer straight away.
-  // Phones, tablets and unknown systems still go to the download page.
-  const ua = navigator.userAgent, plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
-  if (/iPhone|iPad|iPod|Android/i.test(ua + plat) || (/Mac/i.test(plat + ua) && navigator.maxTouchPoints > 1)) return;
-  const file = /Win/i.test(plat + ua) ? 'Mnemo.Desktop.V2-win-x64-stable-Setup.exe'
-    : /Mac/i.test(plat + ua) ? 'Mnemo.Desktop.V2-osx-arm64-stable-Setup.pkg'
-    : /Linux|X11/i.test(plat + ua) ? 'Mnemo.Desktop.V2-linux-x64-stable.AppImage' : null;
-  if (!file) return;
-  document.querySelectorAll('.hero-download, .end-dl').forEach(a => { a.href = 'https://github.com/onemnemo/mnemo/releases/latest/download/' + file; });
-})();
-</script>
 </body>
 </html>
