@@ -134,50 +134,65 @@
   .rv-on .rv.in { opacity: 1; transform: none; transition: opacity .7s ease, transform .9s var(--ease-out); transition-delay: var(--d, 0ms); }
 
   body { background: #fff; }
-  .dl-hero { width: min(1228px, calc(100% - 32px)); margin: 0 auto; padding: clamp(56px, 8vw, 120px) clamp(20px, 2vw, 28px) clamp(36px, 4vw, 56px); }
-  .dl-hero h1 { margin: 0; font-size: clamp(56px, 9vw, 150px); line-height: .92; color: #161616; }
-  .dl-hero p { margin: 18px 0 0; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.45; color: #5f5e5a; }
-  .dl-ver { color: #5f5e5a; }
-  .dl-icon { transition: transform .45s var(--spring); }
-  .dl-card:hover .dl-icon { transform: rotate(-8deg) scale(1.08); }
-  .dl-card.is-yours { box-shadow: 0 30px 60px -36px rgba(22,22,22,.55); }
-  .dl-grid { width: min(1228px, calc(100% - 32px)); margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  .dl-card { display: flex; flex-direction: column; min-height: 340px; padding: clamp(24px, 2.4vw, 34px); border-radius: 28px; background: #f5f5f2; color: #161616;
-    transition: transform .4s var(--ease-out); }
-  .dl-card.is-yours { background: #161616; color: #f7f7ef; }
-  .dl-top { display: flex; align-items: center; gap: 14px; }
-  .dl-icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: #fff; color: #161616; }
-  .dl-card.is-yours .dl-icon { background: #2a2a28; color: #f7f7ef; }
-  .dl-icon svg { width: 26px; height: 26px; }
-  .dl-card h2 { margin: 0; font-family: 'Mnemo Sans', 'Figtree', Arial, sans-serif; font-weight: 900; letter-spacing: .01em; font-size: clamp(28px, 2.6vw, 38px); line-height: 1; }
-  .dl-line { margin: 18px 0 0; font-size: 16px; line-height: 1.45; color: #6a6964; }
-  .dl-card.is-yours .dl-line { color: rgba(247,247,239,.6); }
-  .dl-actions { margin-top: auto; padding-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; }
-  .dl-btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px 0 15px; border-radius: 999px; font-size: 15px; text-decoration: none; white-space: nowrap;
-    border: 1.5px solid #d6d5cf; color: inherit; transition: border-color .15s ease, background-color .15s ease; }
-  .dl-btn:hover { border-color: #161616; }
-  .dl-main { background: #161616; border-color: #161616; color: #f7f7ef; }
-  .dl-main:hover { background: #2c2c2a; }
-  .dl-card.is-yours .dl-btn { border-color: rgba(247,247,239,.3); }
-  .dl-card.is-yours .dl-btn:hover { border-color: rgba(247,247,239,.75); }
-  .dl-card.is-yours .dl-main { background: #f7f7ef; border-color: #f7f7ef; color: #161616; }
-  .dl-card.is-yours .dl-main:hover { background: #fff; }
-  .dl-arrow { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s var(--spring); }
-  .dl-btn:hover .dl-arrow { transform: translateY(2px); }
-  .dl-files { margin: 12px 0 0; min-height: 1.4em; font-size: 13px; color: #71706b; }
-  .dl-note { margin: 8px 0 0; max-width: 30em; font-size: 13px; line-height: 1.45; color: #71706b; }
-  .dl-card.is-yours .dl-files { color: rgba(247,247,239,.45); }
+  .dlx { width: min(1228px, calc(100% - 56px)); margin: 0 auto; }
+  @media (max-width: 860px) { .dlx { width: calc(100% - 32px); } }
+  .dlx-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 4vw, 64px); padding: clamp(40px, 6vw, 96px) 0 clamp(48px, 6vw, 96px); }
+  .dlx-hero h1 { margin: 0; font-size: clamp(56px, 8.4vw, 132px); line-height: .92; color: #161616; }
+  .dlx-cta { display: inline-flex; align-items: center; gap: 10px; margin-top: clamp(28px, 3vw, 44px); height: 58px; padding: 0 30px; border-radius: 999px; background: #161616; color: #f7f7ef;
+    font-size: 18px; font-weight: 600; text-decoration: none; transition: background-color .15s ease, transform .25s var(--spring); }
+  .dlx-cta:hover { background: #2c2c2a; }
+  .dlx-cta:active { transform: scale(.97); }
+  .dlx-cta .dl-arrow { width: 19px; height: 19px; }
+  .dlx-cta:hover .dl-arrow { transform: translateY(2px); }
+  .dlx-sub { margin: 14px 0 0 24px; font-size: 15px; color: #6a6964; }
+  .dlx-art { display: block; width: min(100%, 420px); height: auto; justify-self: center; }
+  .dl-arrow { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s var(--spring), color .15s ease; }
 
-  .dl-more { width: min(1228px, calc(100% - 32px)); margin: clamp(48px, 6vw, 88px) auto clamp(64px, 8vw, 120px); padding: 0 clamp(20px, 2vw, 28px);
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
-  .dl-more h3 { margin: 0 0 6px; font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
-  .dl-more p { margin: 0; font-size: 15px; line-height: 1.5; color: #6a6964; }
-  .dl-more a { color: #161616; text-underline-offset: 3px; }
+  .dlx-all { padding-bottom: clamp(64px, 8vw, 120px); scroll-margin-top: 24px; }
+  .dlx-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid #e8e8e5; }
+  .dlx-head h2 { margin: 0; font-family: 'Mnemo Sans', 'Figtree', Arial, sans-serif; font-weight: 900; letter-spacing: .01em; font-size: clamp(26px, 2.4vw, 34px); line-height: 1; color: #161616; }
+  .dlx-link { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: #161616; text-decoration: none; }
+  .dlx-link svg, .dlx-warn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .dlx-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  .dlx-rows { list-style: none; margin: 0; padding: 0; }
+  .dlx-row { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.15fr) minmax(0, 1fr) auto; align-items: center; gap: 16px;
+    padding: 16px 14px; margin: 0 -14px; border-bottom: 1px solid #e8e8e5; border-radius: 0; }
+  .dlx-row.is-yours { background: #f5f5f2; border-radius: 12px; border-bottom-color: transparent; }
+  .dlx-rows:has(.is-yours) .dlx-row:has(+ .is-yours) { border-bottom-color: transparent; }
+  .dlx-os { display: flex; align-items: center; gap: 12px; }
+  .dlx-os svg { width: 20px; height: 20px; flex: none; color: #161616; }
+  .dlx-os b { font-size: 18px; font-weight: 600; letter-spacing: -.01em; color: #161616; }
+  .dlx-arch { font-size: 15px; color: #6a6964; }
+  .dlx-get { display: inline-flex; align-items: center; gap: 8px; justify-self: start; padding: 6px 0; color: #161616; text-decoration: none; white-space: nowrap; }
+  .dlx-port { justify-self: end; }
+  .dlx-get b { font-size: 16px; font-weight: 600; }
+  .dlx-get small { font-size: 13px; color: #6a6964; }
+  .dlx-get:hover b { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+  .dlx-get .dl-arrow { width: 17px; height: 17px; }
+  .dlx-port .dl-arrow { color: #8a8985; }
+  .dlx-get:hover .dl-arrow { transform: translateY(2px); color: #161616; }
+
+  .dlx-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding-top: 16px; }
+  .dlx-warn { display: inline-flex; align-items: center; gap: 8px; padding: 6px 0; border: 0; background: none; font: inherit; font-size: 14px; color: #5f5e5a; cursor: pointer; }
+  .dlx-warn:hover, .dlx-warn[aria-expanded="true"] { color: #161616; }
+  .dlx-nav { display: flex; flex-wrap: wrap; gap: 6px 28px; }
+  .dlx-nav a { padding: 6px 0; font-size: 14px; color: #5f5e5a; text-decoration: none; }
+  .dlx-nav a:hover { color: #161616; text-decoration: underline; text-underline-offset: 4px; }
+  .dlx-warn-text { flex-basis: 100%; max-width: 40em; margin: 0; padding: 16px 18px; border-radius: 14px; background: #f5f5f2; font-size: 15px; line-height: 1.55; color: #3d3c39; }
+  .dlx-warn-text[hidden] { display: none; }
+  .dlx-warn-text b { color: #161616; }
 
   @media (max-width: 860px) {
-    .dl-grid { width: calc(100% - 20px); grid-template-columns: 1fr; }
-    .dl-card { min-height: 0; border-radius: 22px; }
-    .dl-more { grid-template-columns: 1fr; gap: 22px; }
+    .dlx-hero { grid-template-columns: 1fr; padding-top: 28px; gap: 8px; }
+    .dlx-art { order: -1; width: min(100%, 260px); margin: 0 auto; }
+    .dlx-cta { width: 100%; justify-content: center; }
+    .dlx-sub { margin-left: 0; text-align: center; }
+    .dlx-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "os arch" "get port"; gap: 14px 16px; }
+    .dlx-os { grid-area: os; } .dlx-arch { grid-area: arch; text-align: right; }
+    .dlx-get { grid-area: get; } .dlx-port { grid-area: port; }
+    .dlx-head .dlx-link span { display: none; }
+    .dlx-foot { flex-direction: column; align-items: flex-start; }
   }
 
 </style>
@@ -373,41 +388,56 @@
 </style>
 <main>
 
-  <section class="dl-hero">
-    <h1 class="display rv">Download Mnemo</h1>
-    <p class="rv" style="--d:100ms"><span class="dl-ver" hidden></span></p>
-  </section>
-  <div class="dl-grid">
-    <article class="dl-card rv" data-os="mac">
-      <div class="dl-top"><span class="dl-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.37 12.67c-.02-2.33 1.9-3.45 1.99-3.5-1.09-1.59-2.78-1.8-3.38-1.83-1.44-.15-2.81.85-3.54.85-.73 0-1.86-.83-3.06-.81-1.57.02-3.02.92-3.83 2.32-1.63 2.83-.42 7.02 1.17 9.32.78 1.12 1.71 2.38 2.93 2.34 1.17-.05 1.62-.76 3.04-.76s1.82.76 3.06.73c1.27-.02 2.07-1.14 2.84-2.27.9-1.3 1.27-2.57 1.29-2.63-.03-.01-2.47-.95-2.5-3.76zM14.04 5.81c.65-.79 1.09-1.88.97-2.97-.94.04-2.07.63-2.74 1.41-.6.7-1.13 1.81-.99 2.88 1.05.08 2.12-.53 2.76-1.32z"/></svg></span><h2>macOS</h2></div>
-      <p class="dl-line">For Macs with Apple silicon.</p>
-      <div class="dl-actions" data-assets="mac">
-        <a class="dl-btn dl-main" href="https://github.com/onemnemo/mnemo/releases/latest/download/Mnemo.Desktop.V2-osx-arm64-stable-Setup.pkg"><svg class="dl-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg>Installer</a><a class="dl-btn" href="https://github.com/onemnemo/mnemo/releases/latest/download/Mnemo-Portable-osx-arm64.zip">Portable</a>
+  <div class="dlx">
+    <section class="dlx-hero">
+      <div>
+        <h1 class="display rv">Download Mnemo</h1>
+        <a class="dlx-cta rv" style="--d:80ms" href="#all">Choose your platform</a>
+        <p class="dlx-sub rv" style="--d:140ms"><span class="dlx-ver"></span>Desktop app</p>
       </div>
-      <p class="dl-files" data-files="mac"></p>
-    </article>
-    <article class="dl-card rv" data-os="win">
-      <div class="dl-top"><span class="dl-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.1 10.4 4v7.1H3zm0 13.8 7.4 1.1v-7H3zm8.3 1.2L21 21.5V13h-9.7zm0-16.2V11H21V2.5z"/></svg></span><h2>Windows</h2></div>
-      <p class="dl-line">For 64-bit Windows.</p><p class="dl-note">Not signed yet. If Windows warns you, choose More info, then Run anyway.</p>
-      <div class="dl-actions" data-assets="win">
-        <a class="dl-btn dl-main" href="https://github.com/onemnemo/mnemo/releases/latest/download/Mnemo.Desktop.V2-win-x64-stable-Setup.exe"><svg class="dl-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg>Installer</a><a class="dl-btn" href="https://github.com/onemnemo/mnemo/releases/latest/download/Mnemo-Portable-win-x64.zip">Portable</a>
+      <svg class="dlx-art" viewBox="0 0 640 720" role="img" aria-label="The Mnemo mascot coming down on a red and white parachute">
+      <ellipse cx="320" cy="700" rx="118" ry="8" fill="#161616"/>
+      <image href="mascot-parachute.webp" x="0" y="0" width="640" height="626"/>
+    </svg>
+    </section>
+
+    <section class="dlx-all" id="all">
+      <div class="dlx-head">
+        <h2>All downloads</h2>
+        <a class="dlx-link" href="https://github.com/onemnemo/mnemo/releases"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.7"/><path d="M4 4v4.7h4.7M12 8v4.5l3 2"/></svg><span>Release notes</span></a>
       </div>
-      <p class="dl-files" data-files="win"></p>
-    </article>
-    <article class="dl-card rv" data-os="linux">
-      <div class="dl-top"><span class="dl-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.5 2c-2.2 0-3.4 1.8-3.4 4.2 0 1.3.3 2.2-.5 3.6-.9 1.5-2.6 3.6-2.6 6.4 0 .7.1 1.3.3 1.8-.6.3-1.7.7-1.7 1.6 0 1.1 1.4 1.1 2.7 1.6 1.2.5 1.8 1 2.7.8.7-.2 1-.7 1-1.2.6.1 1.5.1 2.3 0 0 .6.4 1.1 1.1 1.2 1 .2 1.7-.4 2.8-1 1.2-.6 2.5-.8 2.5-1.7 0-.8-.9-1.2-1.4-1.5.4-.8.5-1.6.5-2.3 0-2.7-1.5-4.4-2.3-5.7-.9-1.4-.6-2.4-.6-3.6C16.4 4 14.9 2 12.5 2zm-1.3 3.4c.4 0 .7.5.7 1.1s-.3 1-.6 1c-.4 0-.7-.4-.7-1s.2-1.1.6-1.1zm2.4 0c.5 0 .8.5.8 1.1s-.3 1-.8 1c-.4 0-.7-.4-.7-1s.3-1.1.7-1.1zm-1.2 2.4c.7 0 1.6.4 1.6.8 0 .5-.9 1-1.6 1s-1.6-.5-1.6-1c0-.4.9-.8 1.6-.8z"/></svg></span><h2>Linux</h2></div>
-      <p class="dl-line">For most distributions.</p>
-      <div class="dl-actions" data-assets="linux">
-        <a class="dl-btn dl-main" href="https://github.com/onemnemo/mnemo/releases/latest/download/Mnemo.Desktop.V2-linux-x64-stable.AppImage"><svg class="dl-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg>AppImage</a><a class="dl-btn" href="https://github.com/onemnemo/mnemo/releases/latest/download/Mnemo-Portable-linux-x64.tar.gz">Portable</a>
+      <ul class="dlx-rows">
+      <li class="dlx-row" data-os="mac">
+        <span class="dlx-os"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.37 12.67c-.02-2.33 1.9-3.45 1.99-3.5-1.09-1.59-2.78-1.8-3.38-1.83-1.44-.15-2.81.85-3.54.85-.73 0-1.86-.83-3.06-.81-1.57.02-3.02.92-3.83 2.32-1.63 2.83-.42 7.02 1.17 9.32.78 1.12 1.71 2.38 2.93 2.34 1.17-.05 1.62-.76 3.04-.76s1.82.76 3.06.73c1.27-.02 2.07-1.14 2.84-2.27.9-1.3 1.27-2.57 1.29-2.63-.03-.01-2.47-.95-2.5-3.76zM14.04 5.81c.65-.79 1.09-1.88.97-2.97-.94.04-2.07.63-2.74 1.41-.6.7-1.13 1.81-.99 2.88 1.05.08 2.12-.53 2.76-1.32z"/></svg><b>macOS</b></span>
+        <span class="dlx-arch">Apple silicon</span>
+        <a class="dlx-get" href="https://github.com/onemnemo/mnemo/releases/latest/download/Mnemo.Desktop.V2-osx-arm64-stable-Setup.pkg"><svg class="dl-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg><b>Installer</b><small data-size="Mnemo.Desktop.V2-osx-arm64-stable-Setup.pkg"></small></a>
+        <a class="dlx-get dlx-port" href="https://github.com/onemnemo/mnemo/releases/latest/download/Mnemo-Portable-osx-arm64.zip"><svg class="dl-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg><b>Portable</b><small data-size="Mnemo-Portable-osx-arm64.zip">.zip</small></a>
+      </li>
+      <li class="dlx-row" data-os="win">
+        <span class="dlx-os"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.1 10.4 4v7.1H3zm0 13.8 7.4 1.1v-7H3zm8.3 1.2L21 21.5V13h-9.7zm0-16.2V11H21V2.5z"/></svg><b>Windows</b></span>
+        <span class="dlx-arch">64-bit</span>
+        <a class="dlx-get" href="https://github.com/onemnemo/mnemo/releases/latest/download/Mnemo.Desktop.V2-win-x64-stable-Setup.exe"><svg class="dl-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg><b>Installer</b><small data-size="Mnemo.Desktop.V2-win-x64-stable-Setup.exe"></small></a>
+        <a class="dlx-get dlx-port" href="https://github.com/onemnemo/mnemo/releases/latest/download/Mnemo-Portable-win-x64.zip"><svg class="dl-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg><b>Portable</b><small data-size="Mnemo-Portable-win-x64.zip">.zip</small></a>
+      </li>
+      <li class="dlx-row" data-os="linux">
+        <span class="dlx-os"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.5 2c-2.2 0-3.4 1.8-3.4 4.2 0 1.3.3 2.2-.5 3.6-.9 1.5-2.6 3.6-2.6 6.4 0 .7.1 1.3.3 1.8-.6.3-1.7.7-1.7 1.6 0 1.1 1.4 1.1 2.7 1.6 1.2.5 1.8 1 2.7.8.7-.2 1-.7 1-1.2.6.1 1.5.1 2.3 0 0 .6.4 1.1 1.1 1.2 1 .2 1.7-.4 2.8-1 1.2-.6 2.5-.8 2.5-1.7 0-.8-.9-1.2-1.4-1.5.4-.8.5-1.6.5-2.3 0-2.7-1.5-4.4-2.3-5.7-.9-1.4-.6-2.4-.6-3.6C16.4 4 14.9 2 12.5 2zm-1.3 3.4c.4 0 .7.5.7 1.1s-.3 1-.6 1c-.4 0-.7-.4-.7-1s.2-1.1.6-1.1zm2.4 0c.5 0 .8.5.8 1.1s-.3 1-.8 1c-.4 0-.7-.4-.7-1s.3-1.1.7-1.1zm-1.2 2.4c.7 0 1.6.4 1.6.8 0 .5-.9 1-1.6 1s-1.6-.5-1.6-1c0-.4.9-.8 1.6-.8z"/></svg><b>Linux</b></span>
+        <span class="dlx-arch">64-bit</span>
+        <a class="dlx-get" href="https://github.com/onemnemo/mnemo/releases/latest/download/Mnemo.Desktop.V2-linux-x64-stable.AppImage"><svg class="dl-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg><b>AppImage</b><small data-size="Mnemo.Desktop.V2-linux-x64-stable.AppImage"></small></a>
+        <a class="dlx-get dlx-port" href="https://github.com/onemnemo/mnemo/releases/latest/download/Mnemo-Portable-linux-x64.tar.gz"><svg class="dl-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg><b>Portable</b><small data-size="Mnemo-Portable-linux-x64.tar.gz">.tar.gz</small></a>
+      </li>
+      </ul>
+      <div class="dlx-foot">
+        <button class="dlx-warn" type="button" aria-expanded="false" aria-controls="dlx-warn-text"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.2"/></svg>Seeing a Windows warning?</button>
+        <nav class="dlx-nav" aria-label="More">
+          <a href="docs.html#getting-started/install">Installation guide</a>
+          <a href="docs.html#getting-started/install/verify-the-download">SHA256 checksums</a>
+          <a href="https://github.com/onemnemo/mnemo">Source code</a>
+          <a href="https://www.reddit.com/r/mnemo/">Reddit</a>
+        </nav>
+        <p class="dlx-warn-text" id="dlx-warn-text" hidden>The Windows version is not code-signed yet, so Windows may say it protected your PC. Select <b>More info</b>, then <b>Run anyway</b>. You only need to do this once.</p>
       </div>
-      <p class="dl-files" data-files="linux"></p>
-    </article>
+    </section>
   </div>
-  <section class="dl-more">
-    <div class="rv"><h3>All releases</h3><p>Older versions and release notes are on <a href="https://github.com/onemnemo/mnemo/releases">GitHub</a>. You can check your download against the <a href="https://github.com/onemnemo/mnemo/releases/latest/download/SHA256SUMS.txt">SHA256 checksums</a>.</p></div>
-    <div class="rv" style="--d:90ms"><h3>Source code</h3><p>Mnemo is open source. Read the code or build it yourself from the <a href="https://github.com/onemnemo/mnemo">repository</a>.</p></div>
-    <div class="rv" style="--d:180ms"><h3>Need help?</h3><p>Installation steps are in the <a href="docs.html#getting-started/install">docs</a>, or ask on <a href="https://www.reddit.com/r/mnemo/">Reddit</a>.</p></div>
-  </section>
 
 </main>
 <footer class="foot">
@@ -553,33 +583,42 @@
 </script>
 <script>
 (() => {
-  // Mark the visitor's own system and put it first on phones
+  // Find the visitor's system. Phones and tablets have none: iPhones say "like Mac OS X",
+  // and iPads say "Macintosh" but have touch.
   const ua = navigator.userAgent, plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
-  // Phones and tablets get no mark. iPhones say "like Mac OS X", and iPads say "Macintosh" but have touch.
   const mobile = /iPhone|iPad|iPod|Android/i.test(ua + plat) || (/Mac/i.test(plat + ua) && navigator.maxTouchPoints > 1);
-  const os = mobile ? null : /Win/i.test(plat + ua) ? 'win' : /Mac/i.test(plat) || /Mac OS X/.test(ua) ? 'mac' : /Linux|X11/i.test(plat + ua) && !/Android/i.test(ua) ? 'linux' : null;
-  const cards = document.querySelectorAll('.dl-card');
+  const os = mobile ? null : /Win/i.test(plat + ua) ? 'win' : /Mac/i.test(plat) || /Mac OS X/.test(ua) ? 'mac' : /Linux|X11/i.test(plat + ua) ? 'linux' : null;
+  const names = { mac: 'macOS', win: 'Windows', linux: 'Linux' };
+  const cta = document.querySelector('.dlx-cta');
   if (os) {
-    const mine = document.querySelector(`.dl-card[data-os="${os}"]`);
+    // The big button downloads the installer for this system, and its row is marked
+    const mine = document.querySelector(`.dlx-row[data-os="${os}"]`);
     mine.classList.add('is-yours');
-    if (innerWidth <= 860) mine.parentNode.prepend(mine);
+    cta.href = mine.querySelector('.dlx-get').href;
+    cta.innerHTML = `<svg class="dl-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg>Download for ${names[os]}`;
+  } else {
+    cta.addEventListener('click', e => { e.preventDefault(); document.getElementById('all').scrollIntoView({ behavior: 'smooth' }); });
   }
 
-  // The buttons are plain links to the newest files. This only adds the version number and the
-  // file size when GitHub answers; if it doesn't, the buttons work the same.
+  // Version from content/site.json
+  fetch('content/site.json').then(r => r.json()).then(s => { if (s.version) document.querySelector('.dlx-ver').textContent = 'Version ' + s.version + ' \u00b7 '; }).catch(() => {});
+
+  // File sizes, when GitHub answers. The links work the same without them.
   const size = b => b > 1e9 ? (b / 1e9).toFixed(1) + ' GB' : Math.round(b / 1e6) + ' MB';
   fetch('https://api.github.com/repos/onemnemo/mnemo/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
     .then(r => r.ok ? r.json() : Promise.reject())
     .then(rel => {
-      const tag = (rel.tag_name || '').replace(/^v/, '');
-      if (tag) { const v = document.querySelector('.dl-ver'); v.textContent = 'Latest version: ' + tag; v.hidden = false; }
       const bytes = Object.fromEntries((rel.assets || []).map(a => [a.name, a.size]));
-      document.querySelectorAll('.dl-actions').forEach(box => {
-        const main = box.querySelector('.dl-main'), name = main && main.href.split('/').pop();
-        if (bytes[name]) box.parentNode.querySelector('.dl-files').textContent = (tag ? tag + ' · ' : '') + size(bytes[name]);
+      document.querySelectorAll('[data-size]').forEach(el => {
+        const b = bytes[el.dataset.size];
+        if (b) el.textContent = (el.textContent ? el.textContent + ' \u00b7 ' : '') + size(b);
       });
     })
     .catch(() => {});
+
+  // Windows warning
+  const warn = document.querySelector('.dlx-warn'), text = document.getElementById('dlx-warn-text');
+  warn.addEventListener('click', () => { const open = text.hidden; text.hidden = !open; warn.setAttribute('aria-expanded', open); });
 })();
 </script>
 <script src="overscroll.js" defer></script>

@@ -297,112 +297,161 @@ FILES = {
     "linux": [("AppImage", "Mnemo.Desktop.V2-linux-x64-stable.AppImage"), ("Portable", "Mnemo-Portable-linux-x64.tar.gz")],
 }
 
-def buttons(os_key):
-    return "".join(f'<a class="dl-btn{"" if i else " dl-main"}" href="{DLR}{f}">{"" if i else DL}{label}</a>' for i, (label, f) in enumerate(FILES[os_key]))
+ROWS = [("mac", "macOS", "Apple silicon"), ("win", "Windows", "64-bit"), ("linux", "Linux", "64-bit")]
+INFO = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.2"/></svg>'
+HIST = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.7"/><path d="M4 4v4.7h4.7M12 8v4.5l3 2"/></svg>'
 
-def card(os_key, name, line, note=""):
+def row(os_key, name, arch):
+    (l1, f1), (l2, f2) = FILES[os_key]
+    ext = ".tar.gz" if f2.endswith(".tar.gz") else ".zip"
     return f"""
-    <article class="dl-card rv" data-os="{os_key}">
-      <div class="dl-top"><span class="dl-icon">{ICON[os_key]}</span><h2>{name}</h2></div>
-      <p class="dl-line">{line}</p>{f'<p class="dl-note">{note}</p>' if note else ''}
-      <div class="dl-actions" data-assets="{os_key}">
-        {buttons(os_key)}
-      </div>
-      <p class="dl-files" data-files="{os_key}"></p>
-    </article>"""
+      <li class="dlx-row" data-os="{os_key}">
+        <span class="dlx-os">{ICON[os_key]}<b>{name}</b></span>
+        <span class="dlx-arch">{arch}</span>
+        <a class="dlx-get" href="{DLR}{f1}">{DL}<b>{l1}</b><small data-size="{f1}"></small></a>
+        <a class="dlx-get dlx-port" href="{DLR}{f2}">{DL}<b>{l2}</b><small data-size="{f2}">{ext}</small></a>
+      </li>"""
+
+# The mascot sits in one SVG with the clouds, motion lines and shadow, so it all scales together.
+ART = """<svg class="dlx-art" viewBox="0 0 640 720" role="img" aria-label="The Mnemo mascot coming down on a red and white parachute">
+      <ellipse cx="320" cy="700" rx="118" ry="8" fill="#161616"/>
+      <image href="mascot-parachute.webp" x="0" y="0" width="640" height="626"/>
+    </svg>"""
 
 dl_css = """
   body { background: #fff; }
-  .dl-hero { width: min(1228px, calc(100% - 32px)); margin: 0 auto; padding: clamp(56px, 8vw, 120px) clamp(20px, 2vw, 28px) clamp(36px, 4vw, 56px); }
-  .dl-hero h1 { margin: 0; font-size: clamp(56px, 9vw, 150px); line-height: .92; color: #161616; }
-  .dl-hero p { margin: 18px 0 0; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.45; color: #5f5e5a; }
-  .dl-ver { color: #5f5e5a; }
-  .dl-icon { transition: transform .45s var(--spring); }
-  .dl-card:hover .dl-icon { transform: rotate(-8deg) scale(1.08); }
-  .dl-card.is-yours { box-shadow: 0 30px 60px -36px rgba(22,22,22,.55); }
-  .dl-grid { width: min(1228px, calc(100% - 32px)); margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  .dl-card { display: flex; flex-direction: column; min-height: 340px; padding: clamp(24px, 2.4vw, 34px); border-radius: 28px; background: #f5f5f2; color: #161616;
-    transition: transform .4s var(--ease-out); }
-  .dl-card.is-yours { background: #161616; color: #f7f7ef; }
-  .dl-top { display: flex; align-items: center; gap: 14px; }
-  .dl-icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: #fff; color: #161616; }
-  .dl-card.is-yours .dl-icon { background: #2a2a28; color: #f7f7ef; }
-  .dl-icon svg { width: 26px; height: 26px; }
-  .dl-card h2 { margin: 0; font-family: 'Mnemo Sans', 'Figtree', Arial, sans-serif; font-weight: 900; letter-spacing: .01em; font-size: clamp(28px, 2.6vw, 38px); line-height: 1; }
-  .dl-line { margin: 18px 0 0; font-size: 16px; line-height: 1.45; color: #6a6964; }
-  .dl-card.is-yours .dl-line { color: rgba(247,247,239,.6); }
-  .dl-actions { margin-top: auto; padding-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; }
-  .dl-btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px 0 15px; border-radius: 999px; font-size: 15px; text-decoration: none; white-space: nowrap;
-    border: 1.5px solid #d6d5cf; color: inherit; transition: border-color .15s ease, background-color .15s ease; }
-  .dl-btn:hover { border-color: #161616; }
-  .dl-main { background: #161616; border-color: #161616; color: #f7f7ef; }
-  .dl-main:hover { background: #2c2c2a; }
-  .dl-card.is-yours .dl-btn { border-color: rgba(247,247,239,.3); }
-  .dl-card.is-yours .dl-btn:hover { border-color: rgba(247,247,239,.75); }
-  .dl-card.is-yours .dl-main { background: #f7f7ef; border-color: #f7f7ef; color: #161616; }
-  .dl-card.is-yours .dl-main:hover { background: #fff; }
-  .dl-arrow { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s var(--spring); }
-  .dl-btn:hover .dl-arrow { transform: translateY(2px); }
-  .dl-files { margin: 12px 0 0; min-height: 1.4em; font-size: 13px; color: #71706b; }
-  .dl-note { margin: 8px 0 0; max-width: 30em; font-size: 13px; line-height: 1.45; color: #71706b; }
-  .dl-card.is-yours .dl-files { color: rgba(247,247,239,.45); }
+  .dlx { width: min(1228px, calc(100% - 56px)); margin: 0 auto; }
+  @media (max-width: 860px) { .dlx { width: calc(100% - 32px); } }
+  .dlx-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 4vw, 64px); padding: clamp(40px, 6vw, 96px) 0 clamp(48px, 6vw, 96px); }
+  .dlx-hero h1 { margin: 0; font-size: clamp(56px, 8.4vw, 132px); line-height: .92; color: #161616; }
+  .dlx-cta { display: inline-flex; align-items: center; gap: 10px; margin-top: clamp(28px, 3vw, 44px); height: 58px; padding: 0 30px; border-radius: 999px; background: #161616; color: #f7f7ef;
+    font-size: 18px; font-weight: 600; text-decoration: none; transition: background-color .15s ease, transform .25s var(--spring); }
+  .dlx-cta:hover { background: #2c2c2a; }
+  .dlx-cta:active { transform: scale(.97); }
+  .dlx-cta .dl-arrow { width: 19px; height: 19px; }
+  .dlx-cta:hover .dl-arrow { transform: translateY(2px); }
+  .dlx-sub { margin: 14px 0 0 24px; font-size: 15px; color: #6a6964; }
+  .dlx-art { display: block; width: min(100%, 420px); height: auto; justify-self: center; }
+  .dl-arrow { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s var(--spring), color .15s ease; }
 
-  .dl-more { width: min(1228px, calc(100% - 32px)); margin: clamp(48px, 6vw, 88px) auto clamp(64px, 8vw, 120px); padding: 0 clamp(20px, 2vw, 28px);
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
-  .dl-more h3 { margin: 0 0 6px; font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
-  .dl-more p { margin: 0; font-size: 15px; line-height: 1.5; color: #6a6964; }
-  .dl-more a { color: #161616; text-underline-offset: 3px; }
+  .dlx-all { padding-bottom: clamp(64px, 8vw, 120px); scroll-margin-top: 24px; }
+  .dlx-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid #e8e8e5; }
+  .dlx-head h2 { margin: 0; font-family: 'Mnemo Sans', 'Figtree', Arial, sans-serif; font-weight: 900; letter-spacing: .01em; font-size: clamp(26px, 2.4vw, 34px); line-height: 1; color: #161616; }
+  .dlx-link { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: #161616; text-decoration: none; }
+  .dlx-link svg, .dlx-warn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .dlx-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  .dlx-rows { list-style: none; margin: 0; padding: 0; }
+  .dlx-row { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.15fr) minmax(0, 1fr) auto; align-items: center; gap: 16px;
+    padding: 16px 14px; margin: 0 -14px; border-bottom: 1px solid #e8e8e5; border-radius: 0; }
+  .dlx-row.is-yours { background: #f5f5f2; border-radius: 12px; border-bottom-color: transparent; }
+  .dlx-rows:has(.is-yours) .dlx-row:has(+ .is-yours) { border-bottom-color: transparent; }
+  .dlx-os { display: flex; align-items: center; gap: 12px; }
+  .dlx-os svg { width: 20px; height: 20px; flex: none; color: #161616; }
+  .dlx-os b { font-size: 18px; font-weight: 600; letter-spacing: -.01em; color: #161616; }
+  .dlx-arch { font-size: 15px; color: #6a6964; }
+  .dlx-get { display: inline-flex; align-items: center; gap: 8px; justify-self: start; padding: 6px 0; color: #161616; text-decoration: none; white-space: nowrap; }
+  .dlx-port { justify-self: end; }
+  .dlx-get b { font-size: 16px; font-weight: 600; }
+  .dlx-get small { font-size: 13px; color: #6a6964; }
+  .dlx-get:hover b { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+  .dlx-get .dl-arrow { width: 17px; height: 17px; }
+  .dlx-port .dl-arrow { color: #8a8985; }
+  .dlx-get:hover .dl-arrow { transform: translateY(2px); color: #161616; }
+
+  .dlx-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding-top: 16px; }
+  .dlx-warn { display: inline-flex; align-items: center; gap: 8px; padding: 6px 0; border: 0; background: none; font: inherit; font-size: 14px; color: #5f5e5a; cursor: pointer; }
+  .dlx-warn:hover, .dlx-warn[aria-expanded="true"] { color: #161616; }
+  .dlx-nav { display: flex; flex-wrap: wrap; gap: 6px 28px; }
+  .dlx-nav a { padding: 6px 0; font-size: 14px; color: #5f5e5a; text-decoration: none; }
+  .dlx-nav a:hover { color: #161616; text-decoration: underline; text-underline-offset: 4px; }
+  .dlx-warn-text { flex-basis: 100%; max-width: 40em; margin: 0; padding: 16px 18px; border-radius: 14px; background: #f5f5f2; font-size: 15px; line-height: 1.55; color: #3d3c39; }
+  .dlx-warn-text[hidden] { display: none; }
+  .dlx-warn-text b { color: #161616; }
 
   @media (max-width: 860px) {
-    .dl-grid { width: calc(100% - 20px); grid-template-columns: 1fr; }
-    .dl-card { min-height: 0; border-radius: 22px; }
-    .dl-more { grid-template-columns: 1fr; gap: 22px; }
+    .dlx-hero { grid-template-columns: 1fr; padding-top: 28px; gap: 8px; }
+    .dlx-art { order: -1; width: min(100%, 260px); margin: 0 auto; }
+    .dlx-cta { width: 100%; justify-content: center; }
+    .dlx-sub { margin-left: 0; text-align: center; }
+    .dlx-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "os arch" "get port"; gap: 14px 16px; }
+    .dlx-os { grid-area: os; } .dlx-arch { grid-area: arch; text-align: right; }
+    .dlx-get { grid-area: get; } .dlx-port { grid-area: port; }
+    .dlx-head .dlx-link span { display: none; }
+    .dlx-foot { flex-direction: column; align-items: flex-start; }
   }
 """
 
 dl_html = f"""
-  <section class="dl-hero">
-    <h1 class="display rv">Download Mnemo</h1>
-    <p class="rv" style="--d:100ms"><span class="dl-ver" hidden></span></p>
-  </section>
-  <div class="dl-grid">{card("mac", "macOS", "For Macs with Apple silicon.")}{card("win", "Windows", "For 64-bit Windows.", "Not signed yet. If Windows warns you, choose More info, then Run anyway.")}{card("linux", "Linux", "For most distributions.")}
+  <div class="dlx">
+    <section class="dlx-hero">
+      <div>
+        <h1 class="display rv">Download Mnemo</h1>
+        <a class="dlx-cta rv" style="--d:80ms" href="#all">Choose your platform</a>
+        <p class="dlx-sub rv" style="--d:140ms"><span class="dlx-ver"></span>Desktop app</p>
+      </div>
+      {ART}
+    </section>
+
+    <section class="dlx-all" id="all">
+      <div class="dlx-head">
+        <h2>All downloads</h2>
+        <a class="dlx-link" href="https://github.com/onemnemo/mnemo/releases">{HIST}<span>Release notes</span></a>
+      </div>
+      <ul class="dlx-rows">{"".join(row(*r) for r in ROWS)}
+      </ul>
+      <div class="dlx-foot">
+        <button class="dlx-warn" type="button" aria-expanded="false" aria-controls="dlx-warn-text">{INFO}Seeing a Windows warning?</button>
+        <nav class="dlx-nav" aria-label="More">
+          <a href="docs.html#getting-started/install">Installation guide</a>
+          <a href="docs.html#getting-started/install/verify-the-download">SHA256 checksums</a>
+          <a href="{GH}">Source code</a>
+          <a href="https://www.reddit.com/r/mnemo/">Reddit</a>
+        </nav>
+        <p class="dlx-warn-text" id="dlx-warn-text" hidden>The Windows version is not code-signed yet, so Windows may say it protected your PC. Select <b>More info</b>, then <b>Run anyway</b>. You only need to do this once.</p>
+      </div>
+    </section>
   </div>
-  <section class="dl-more">
-    <div class="rv"><h3>All releases</h3><p>Older versions and release notes are on <a href="https://github.com/onemnemo/mnemo/releases">GitHub</a>. You can check your download against the <a href="https://github.com/onemnemo/mnemo/releases/latest/download/SHA256SUMS.txt">SHA256 checksums</a>.</p></div>
-    <div class="rv" style="--d:90ms"><h3>Source code</h3><p>Mnemo is open source. Read the code or build it yourself from the <a href="{GH}">repository</a>.</p></div>
-    <div class="rv" style="--d:180ms"><h3>Need help?</h3><p>Installation steps are in the <a href="docs.html#getting-started/install">docs</a>, or ask on <a href="https://www.reddit.com/r/mnemo/">Reddit</a>.</p></div>
-  </section>
 """
 
 dl_js = """<script>
 (() => {
-  // Mark the visitor's own system and put it first on phones
+  // Find the visitor's system. Phones and tablets have none: iPhones say "like Mac OS X",
+  // and iPads say "Macintosh" but have touch.
   const ua = navigator.userAgent, plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
-  // Phones and tablets get no mark. iPhones say "like Mac OS X", and iPads say "Macintosh" but have touch.
   const mobile = /iPhone|iPad|iPod|Android/i.test(ua + plat) || (/Mac/i.test(plat + ua) && navigator.maxTouchPoints > 1);
-  const os = mobile ? null : /Win/i.test(plat + ua) ? 'win' : /Mac/i.test(plat) || /Mac OS X/.test(ua) ? 'mac' : /Linux|X11/i.test(plat + ua) && !/Android/i.test(ua) ? 'linux' : null;
-  const cards = document.querySelectorAll('.dl-card');
+  const os = mobile ? null : /Win/i.test(plat + ua) ? 'win' : /Mac/i.test(plat) || /Mac OS X/.test(ua) ? 'mac' : /Linux|X11/i.test(plat + ua) ? 'linux' : null;
+  const names = { mac: 'macOS', win: 'Windows', linux: 'Linux' };
+  const cta = document.querySelector('.dlx-cta');
   if (os) {
-    const mine = document.querySelector(`.dl-card[data-os="${os}"]`);
+    // The big button downloads the installer for this system, and its row is marked
+    const mine = document.querySelector(`.dlx-row[data-os="${os}"]`);
     mine.classList.add('is-yours');
-    if (innerWidth <= 860) mine.parentNode.prepend(mine);
+    cta.href = mine.querySelector('.dlx-get').href;
+    cta.innerHTML = `""" + DL + """Download for ${names[os]}`;
+  } else {
+    cta.addEventListener('click', e => { e.preventDefault(); document.getElementById('all').scrollIntoView({ behavior: 'smooth' }); });
   }
 
-  // The buttons are plain links to the newest files. This only adds the version number and the
-  // file size when GitHub answers; if it doesn't, the buttons work the same.
+  // Version from content/site.json
+  fetch('content/site.json').then(r => r.json()).then(s => { if (s.version) document.querySelector('.dlx-ver').textContent = 'Version ' + s.version + ' \\u00b7 '; }).catch(() => {});
+
+  // File sizes, when GitHub answers. The links work the same without them.
   const size = b => b > 1e9 ? (b / 1e9).toFixed(1) + ' GB' : Math.round(b / 1e6) + ' MB';
   fetch('https://api.github.com/repos/onemnemo/mnemo/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
     .then(r => r.ok ? r.json() : Promise.reject())
     .then(rel => {
-      const tag = (rel.tag_name || '').replace(/^v/, '');
-      if (tag) { const v = document.querySelector('.dl-ver'); v.textContent = 'Latest version: ' + tag; v.hidden = false; }
       const bytes = Object.fromEntries((rel.assets || []).map(a => [a.name, a.size]));
-      document.querySelectorAll('.dl-actions').forEach(box => {
-        const main = box.querySelector('.dl-main'), name = main && main.href.split('/').pop();
-        if (bytes[name]) box.parentNode.querySelector('.dl-files').textContent = (tag ? tag + ' · ' : '') + size(bytes[name]);
+      document.querySelectorAll('[data-size]').forEach(el => {
+        const b = bytes[el.dataset.size];
+        if (b) el.textContent = (el.textContent ? el.textContent + ' \\u00b7 ' : '') + size(b);
       });
     })
     .catch(() => {});
+
+  // Windows warning
+  const warn = document.querySelector('.dlx-warn'), text = document.getElementById('dlx-warn-text');
+  warn.addEventListener('click', () => { const open = text.hidden; text.hidden = !open; warn.setAttribute('aria-expanded', open); });
 })();
 </script>"""
 
